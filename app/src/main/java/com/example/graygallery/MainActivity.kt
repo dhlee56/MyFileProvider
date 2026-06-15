@@ -6,9 +6,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -57,14 +59,53 @@ fun MyFileProviderApp() {
             }
         }
     ) {
-        //Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android" + currentDestination.label,
-                modifier = Modifier.padding(24.dp)
-            )
-        //}
+
+        when(currentDestination.label) {
+            AppDestinations.DASHBOARD.label -> DashboardScreen(currentDestination.label)
+            AppDestinations.GALLERY.label -> GalleryScreen(currentDestination.label)
+        }
+
     }
 }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun DashboardScreen(label: String) {
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            TopAppBar(
+                title = { Text("Dashboard") },
+            )
+        }
+    ) { innerPadding ->
+        Text(
+            text = "Hello $label!",
+            modifier = Modifier.padding(innerPadding)
+        )
+    }
+
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun GalleryScreen(label: String) {
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            TopAppBar(
+                title = { Text("Gallery") },
+            )
+        }
+    ) { innerPadding ->
+        Text(
+            text = "Hello $label!",
+            modifier = Modifier.padding(innerPadding)
+        )
+    }
+
+}
+
 
 enum class AppDestinations(
     val label: String,
@@ -72,20 +113,4 @@ enum class AppDestinations(
 ) {
     DASHBOARD("Dashboard", R.drawable.ic_dashboard_black_24dp),
     GALLERY("Gallery", R.drawable.ic_gallery_black_24),
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    MyFileProviderTheme {
-        Greeting("Android")
-    }
 }
